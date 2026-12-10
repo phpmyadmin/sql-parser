@@ -377,6 +377,19 @@ class CreateStatementTest extends TestCase
             $stmt->build(),
         );
 
+        // https://github.com/phpmyadmin/sql-parser/issues/655
+        // The first SELECT is parsed into the statement while the trailing
+        // UNION stays in the body, so a space must separate them.
+        $parser = new Parser(
+            'CREATE VIEW `v1` AS select 1 AS `a` where 3 = 3 union all (select 2 AS `a`)',
+        );
+        $stmt = $parser->statements[0];
+
+        $this->assertEquals(
+            'CREATE VIEW `v1`  AS SELECT 1 AS `a` WHERE 3 = 3 union all (select 2 AS `a`) ',
+            $stmt->build(),
+        );
+
         $parser = new Parser('CREATE VIEW `view_programlevelpartner`  AS SELECT `p`.`country_id`'
         . 'AS `country_id` FROM `program_level_partner` `p` ORDER BY `p`.`id` asc');
         $stmt = $parser->statements[0];
