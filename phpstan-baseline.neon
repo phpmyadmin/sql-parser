@@ -313,19 +313,7 @@ parameters:
 			path: src/Parsers/AlterOperations.php
 
 		-
-			message: '#^Cannot call method has\(\) on PhpMyAdmin\\SqlParser\\Components\\OptionsArray\|null\.$#'
-			identifier: method.nonObject
-			count: 2
-			path: src/Parsers/AlterOperations.php
-
-		-
 			message: '#^Cannot call method isEmpty\(\) on PhpMyAdmin\\SqlParser\\Components\\OptionsArray\|null\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: src/Parsers/AlterOperations.php
-
-		-
-			message: '#^Cannot call method merge\(\) on PhpMyAdmin\\SqlParser\\Components\\OptionsArray\|null\.$#'
 			identifier: method.nonObject
 			count: 1
 			path: src/Parsers/AlterOperations.php
@@ -363,13 +351,25 @@ parameters:
 		-
 			message: '#^Cannot access property \$raw on list\<mixed\>\|PhpMyAdmin\\SqlParser\\Components\\ArrayObj\.$#'
 			identifier: property.nonObject
-			count: 2
+			count: 1
+			path: src/Parsers/ArrayObjs.php
+
+		-
+			message: '#^Cannot access property \$raw on list\|PhpMyAdmin\\SqlParser\\Components\\ArrayObj\.$#'
+			identifier: property.nonObject
+			count: 1
 			path: src/Parsers/ArrayObjs.php
 
 		-
 			message: '#^Cannot access property \$values on list\<mixed\>\|PhpMyAdmin\\SqlParser\\Components\\ArrayObj\.$#'
 			identifier: property.nonObject
-			count: 2
+			count: 1
+			path: src/Parsers/ArrayObjs.php
+
+		-
+			message: '#^Cannot access property \$values on list\|PhpMyAdmin\\SqlParser\\Components\\ArrayObj\.$#'
+			identifier: property.nonObject
+			count: 1
 			path: src/Parsers/ArrayObjs.php
 
 		-
@@ -385,7 +385,7 @@ parameters:
 			path: src/Parsers/ArrayObjs.php
 
 		-
-			message: '#^Method PhpMyAdmin\\SqlParser\\Parsers\\ArrayObjs\:\:parse\(\) should return array\<PhpMyAdmin\\SqlParser\\Component\>\|PhpMyAdmin\\SqlParser\\Components\\ArrayObj but returns list\<mixed\>\|PhpMyAdmin\\SqlParser\\Components\\ArrayObj\.$#'
+			message: '#^Method PhpMyAdmin\\SqlParser\\Parsers\\ArrayObjs\:\:parse\(\) should return array\<PhpMyAdmin\\SqlParser\\Component\>\|PhpMyAdmin\\SqlParser\\Components\\ArrayObj but returns list\|PhpMyAdmin\\SqlParser\\Components\\ArrayObj\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Parsers/ArrayObjs.php
@@ -751,8 +751,14 @@ parameters:
 			path: src/Parsers/Limits.php
 
 		-
-			message: '#^Cannot assign offset ''equals'' to array\<string, bool\|PhpMyAdmin\\SqlParser\\Components\\Expression\|string\|null\>\|string\.$#'
-			identifier: offsetAssign.dimType
+			message: '#^Cannot access offset ''equals'' on array\{name\: bool\|float\|int\|string, equals\: bool, expr\: '''', value\: ''''\|null\}\|bool\|float\|int\|string\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: src/Parsers/OptionsArrays.php
+
+		-
+			message: '#^Cannot access offset ''name'' on array\{name\: bool\|float\|int\|string, equals\: bool, expr\: '''', value\: ''''\|null\}\|bool\|float\|int\|string\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
 			count: 1
 			path: src/Parsers/OptionsArrays.php
 
@@ -775,13 +781,13 @@ parameters:
 			path: src/Parsers/OptionsArrays.php
 
 		-
-			message: '#^Offset ''name'' might not exist on array\{name\: string, equals\: bool, expr\: PhpMyAdmin\\SqlParser\\Components\\Expression\|string, value\: string\|null\}\|string\.$#'
+			message: '#^Offset ''value'' might not exist on array\{expr\: string\}\|array\{name\: string, equals\: bool, expr\: string, value\: string\|null\}\.$#'
 			identifier: offsetAccess.notFound
 			count: 1
 			path: src/Parsers/OptionsArrays.php
 
 		-
-			message: '#^Offset ''value'' might not exist on array\{expr\: string\}\|array\{name\: string, equals\: bool, expr\: string, value\: string\|null\}\.$#'
+			message: '#^Offset 1 might not exist on non\-empty\-array\<mixed\>\|null\.$#'
 			identifier: offsetAccess.notFound
 			count: 1
 			path: src/Parsers/OptionsArrays.php
@@ -823,9 +829,15 @@ parameters:
 			path: src/Parsers/OptionsArrays.php
 
 		-
-			message: '#^Property PhpMyAdmin\\SqlParser\\Components\\OptionsArray\:\:\$options \(array\<int, array\{name\: string, equals\: bool, expr\: PhpMyAdmin\\SqlParser\\Components\\Expression\|string, value\: string\|null\}\|string\>\) does not accept non\-empty\-array\<array\{name\: bool\|float\|int\|string, equals\: bool, expr\: PhpMyAdmin\\SqlParser\\Components\\Expression\|string, value\: string\|null\}\|string\>\.$#'
+			message: '#^Property PhpMyAdmin\\SqlParser\\Components\\OptionsArray\:\:\$options \(array\<int, array\{name\: string, equals\: bool, expr\: PhpMyAdmin\\SqlParser\\Components\\Expression\|string, value\: string\|null\}\|string\>\) does not accept non\-empty\-array\<array\{name\: bool\|float\|int\|string, equals\: bool, expr\: '''', value\: ''''\}\|array\{name\: string, equals\: bool, expr\: PhpMyAdmin\\SqlParser\\Components\\Expression\|string, value\: string\|null\}\|string\>\.$#'
 			identifier: assign.propertyType
-			count: 2
+			count: 1
+			path: src/Parsers/OptionsArrays.php
+
+		-
+			message: '#^Property PhpMyAdmin\\SqlParser\\Components\\OptionsArray\:\:\$options \(array\<int, array\{name\: string, equals\: bool, expr\: PhpMyAdmin\\SqlParser\\Components\\Expression\|string, value\: string\|null\}\|string\>\) does not accept non\-empty\-array\<array\{name\: bool\|float\|int\|string, equals\: bool, expr\: '''', value\: null\}\|array\{name\: string, equals\: bool, expr\: PhpMyAdmin\\SqlParser\\Components\\Expression\|string, value\: string\|null\}\|string\>\.$#'
+			identifier: assign.propertyType
+			count: 1
 			path: src/Parsers/OptionsArrays.php
 
 		-
@@ -838,6 +850,18 @@ parameters:
 			message: '#^Property PhpMyAdmin\\SqlParser\\Components\\OptionsArray\:\:\$options \(array\<int, array\{name\: string, equals\: bool, expr\: PhpMyAdmin\\SqlParser\\Components\\Expression\|string, value\: string\|null\}\|string\>\) does not accept non\-empty\-array\<mixed\>\.$#'
 			identifier: assign.propertyType
 			count: 3
+			path: src/Parsers/OptionsArrays.php
+
+		-
+			message: '#^Result of \|\| is always true\.$#'
+			identifier: booleanOr.alwaysTrue
+			count: 1
+			path: src/Parsers/OptionsArrays.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between ''expr\='' and ''expr\='' will always evaluate to true\.$#'
+			identifier: identical.alwaysTrue
+			count: 1
 			path: src/Parsers/OptionsArrays.php
 
 		-
@@ -1039,6 +1063,12 @@ parameters:
 			path: src/Statement.php
 
 		-
+			message: '#^Comparison operation "\<" between int and int is always true\.$#'
+			identifier: smaller.alwaysTrue
+			count: 1
+			path: src/Statement.php
+
+		-
 			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
 			identifier: empty.notAllowed
 			count: 2
@@ -1165,13 +1195,13 @@ parameters:
 			path: src/Statements/CreateStatement.php
 
 		-
-			message: '#^Only numeric types are allowed in \+, int\<0, 2\>\|false given on the left side\.$#'
+			message: '#^Only numeric types are allowed in \+, int\|false given on the left side\.$#'
 			identifier: plus.leftNonNumeric
 			count: 1
 			path: src/Statements/CreateStatement.php
 
 		-
-			message: '#^Only numeric types are allowed in pre\-decrement, int\<0, 2\>\|false given\.$#'
+			message: '#^Only numeric types are allowed in pre\-decrement, int\|false given\.$#'
 			identifier: preDec.nonNumeric
 			count: 1
 			path: src/Statements/CreateStatement.php
@@ -1269,6 +1299,12 @@ parameters:
 		-
 			message: '#^Strict comparison using \!\=\= between bool\|float\|int\|string and null will always evaluate to true\.$#'
 			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: src/Statements/ExplainStatement.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between 0 and 0 will always evaluate to true\.$#'
+			identifier: identical.alwaysTrue
 			count: 1
 			path: src/Statements/ExplainStatement.php
 
@@ -1651,24 +1687,6 @@ parameters:
 			path: src/Tools/TestGenerator.php
 
 		-
-			message: '#^Parameter \#1 \$directory of function mkdir expects string, string\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Tools/TestGenerator.php
-
-		-
-			message: '#^Parameter \#1 \$filename of function is_dir expects string, string\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Tools/TestGenerator.php
-
-		-
-			message: '#^Parameter \#1 \$string of function substr expects string, string\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Tools/TestGenerator.php
-
-		-
 			message: '#^Parameter \#1 \$offset \(int\) of method PhpMyAdmin\\SqlParser\\UtfString\:\:offsetSet\(\) should be contravariant with parameter \$offset \(int\|null\) of method ArrayAccess\<int,string\>\:\:offsetSet\(\)$#'
 			identifier: method.childParameterType
 			count: 1
@@ -1876,7 +1894,7 @@ parameters:
 			path: src/Utils/Table.php
 
 		-
-			message: '#^Method PhpMyAdmin\\SqlParser\\Utils\\Table\:\:getFields\(\) should return array\<string, array\{type\: string, timestamp_not_null\: bool, default_value\?\: mixed, default_current_timestamp\?\: true, on_update_current_timestamp\?\: true, expr\?\: mixed\}\> but returns array\<string, array\{type\: string\|null, timestamp_not_null\: bool, default_value\?\: PhpMyAdmin\\SqlParser\\Components\\Expression\|non\-empty\-string, default_current_timestamp\?\: true, on_update_current_timestamp\?\: true, expr\?\: PhpMyAdmin\\SqlParser\\Components\\Expression\|non\-empty\-string\}\>\.$#'
+			message: '#^Method PhpMyAdmin\\SqlParser\\Utils\\Table\:\:getFields\(\) should return array\<string, array\{type\: string, timestamp_not_null\: bool, default_value\?\: mixed, default_current_timestamp\?\: true, on_update_current_timestamp\?\: true, expr\?\: mixed\}\> but returns array\<string, array\{type\: string\|null, timestamp_not_null\: bool, default_value\: PhpMyAdmin\\SqlParser\\Components\\Expression\|non\-empty\-string, default_current_timestamp\?\: true, on_update_current_timestamp\?\: true, expr\?\: PhpMyAdmin\\SqlParser\\Components\\Expression\|non\-empty\-string\}\|array\{type\: string\|null, timestamp_not_null\: bool, on_update_current_timestamp\?\: true, expr\?\: PhpMyAdmin\\SqlParser\\Components\\Expression\|non\-empty\-string\}\>\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Utils/Table.php
