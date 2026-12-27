@@ -25,6 +25,7 @@ use PhpMyAdmin\SqlParser\TokensList;
 use PhpMyAdmin\SqlParser\TokenType;
 use PhpMyAdmin\SqlParser\Utils\ForeignKey;
 
+use function ctype_space;
 use function is_array;
 use function str_replace;
 use function trim;
@@ -462,11 +463,23 @@ class CreateStatement extends Statement
                 $builtStatement = $this->with->build();
             }
 
+            $body = TokensList::buildFromArray($this->body);
+            // When the leading part is parsed into $this->select (or $this->with),
+            // a trailing body (e.g. a UNION) may start right at the keyword with
+            // no whitespace in between. Add a separator when neither side already
+            // provides one, to avoid invalid SQL such as `WHERE 3 = 3union all ...`.
+            if (
+                $builtStatement !== '' && $body !== ''
+                && ! ctype_space($builtStatement[-1]) && ! ctype_space($body[0])
+            ) {
+                $body = ' ' . $body;
+            }
+
             return 'CREATE '
                 . $this->options->build() . ' '
                 . $this->name->build() . ' '
                 . $fields . ' AS ' . $builtStatement
-                . TokensList::buildFromArray($this->body) . ' '
+                . $body . ' '
                 . ($this->entityOptions?->build() ?? '');
         }
 
