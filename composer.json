@@ -26,17 +26,16 @@
         "symfony/polyfill-mbstring": "^1.24"
     },
     "require-dev": {
-        "phpbench/phpbench": "^1.6",
+        "phpbench/phpbench": "^1.7",
         "phpmyadmin/coding-standard": "^5.0",
         "phpmyadmin/motranslator": "^5.4",
-        "phpstan/extension-installer": "^1.4.3",
-        "phpstan/phpstan": "^2.1.46",
-        "phpstan/phpstan-deprecation-rules": "^2.0.4",
-        "phpstan/phpstan-phpunit": "^2.0.16",
-        "phpstan/phpstan-strict-rules": "^2.0.10",
+        "phpstan/extension-installer": "^1.4",
+        "phpstan/phpstan": "^2.4",
+        "phpstan/phpstan-deprecation-rules": "^2.0",
+        "phpstan/phpstan-phpunit": "^2.1",
+        "phpstan/phpstan-strict-rules": "^2.1",
         "phpunit/phpunit": "^11.5",
-        "psalm/plugin-phpunit": "^0.19.6",
-        "vimeo/psalm": "^6.16.1"
+        "vimeo/psalm": "^7.42"
     },
     "conflict": {
         "phpmyadmin/motranslator": "<5.2"
@@ -73,7 +72,7 @@
         ],
         "update:baselines": [
             "@php phpstan analyse --generate-baseline",
-            "@php psalm --no-cache --threads=max --set-baseline=psalm-baseline.xml"
+            "@php psalm --no-cache --set-baseline=psalm-baseline.xml"
         ]
     },
     "config": {

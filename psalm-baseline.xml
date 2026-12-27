@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<files psalm-version="6.20.13@9dd07528c4f058df1572d40ab2db5c1566a728f2">
+<files psalm-version="7.42.0@deecc8e86e48a33d1e9f6ac199041085344def1d">
   <file src="src/Components/AlterOperation.php">
     <PossiblyNullReference>
       <code><![CDATA[has]]></code>
@@ -122,11 +122,6 @@
       <code><![CDATA[$this->old]]></code>
     </PossiblyNullOperand>
   </file>
-  <file src="src/Components/WithKeyword.php">
-    <PossiblyUnusedReturnValue>
-      <code><![CDATA[string]]></code>
-    </PossiblyUnusedReturnValue>
-  </file>
   <file src="src/Context.php">
     <InvalidPropertyAssignmentValue>
       <code><![CDATA[[]]]></code>
@@ -196,9 +191,9 @@
   </file>
   <file src="src/Lexer.php">
     <LoopInvalidation>
-      <code><![CDATA[$this->last]]></code>
-      <code><![CDATA[$this->last]]></code>
-      <code><![CDATA[$this->last]]></code>
+      <code><![CDATA[$this]]></code>
+      <code><![CDATA[$this]]></code>
+      <code><![CDATA[$this]]></code>
     </LoopInvalidation>
     <MixedArgument>
       <code><![CDATA[$this->str[$this->last]]]></code>
@@ -206,6 +201,7 @@
       <code><![CDATA[$this->str[$this->last]]]></code>
     </MixedArgument>
     <MixedOperand>
+      <code><![CDATA[$this->str[$this->last]]]></code>
       <code><![CDATA[$this->str[$this->last]]]></code>
     </MixedOperand>
     <PossiblyNullPropertyFetch>
@@ -281,22 +277,19 @@
       <code><![CDATA[$this->statements]]></code>
       <code><![CDATA[$this->statements]]></code>
     </PropertyTypeCoercion>
-    <UnsupportedPropertyReferenceUsage>
-      <code><![CDATA[$list = &$this->list]]></code>
-    </UnsupportedPropertyReferenceUsage>
   </file>
   <file src="src/Parsers/AlterOperations.php">
-    <PossiblyNullReference>
-      <code><![CDATA[has]]></code>
-      <code><![CDATA[isEmpty]]></code>
-    </PossiblyNullReference>
-    <PropertyTypeCoercion>
+    <PossiblyInvalidPropertyAssignmentValue>
       <code><![CDATA[ArrayObjs::parse(
                         $parser,
                         $list,
                         ['type' => PartitionDefinitions::class],
                     )]]></code>
-    </PropertyTypeCoercion>
+    </PossiblyInvalidPropertyAssignmentValue>
+    <PossiblyNullReference>
+      <code><![CDATA[has]]></code>
+      <code><![CDATA[isEmpty]]></code>
+    </PossiblyNullReference>
     <RedundantCondition>
       <code><![CDATA[$partitionState === 2]]></code>
       <code><![CDATA[$state === 3]]></code>
@@ -325,6 +318,9 @@
       <code><![CDATA[$ret]]></code>
       <code><![CDATA[ArrayObj|Component[]]]></code>
     </MixedReturnTypeCoercion>
+    <PossiblyInvalidArrayAssignment>
+      <code><![CDATA[$ret[]]]></code>
+    </PossiblyInvalidArrayAssignment>
     <PossiblyInvalidPropertyAssignment>
       <code><![CDATA[$ret]]></code>
       <code><![CDATA[$ret]]></code>
@@ -337,12 +333,6 @@
       <code><![CDATA[$ret->values]]></code>
       <code><![CDATA[$ret->values]]></code>
     </PossiblyInvalidPropertyFetch>
-    <RiskyTruthyFalsyComparison>
-      <code><![CDATA[empty($options['typeOptions'])]]></code>
-    </RiskyTruthyFalsyComparison>
-    <UndefinedMethod>
-      <code><![CDATA[$ret]]></code>
-    </UndefinedMethod>
   </file>
   <file src="src/Parsers/CaseExpressions.php">
     <InvalidOperand>
@@ -356,6 +346,9 @@
     <PropertyTypeCoercion>
       <code><![CDATA[$token->value]]></code>
     </PropertyTypeCoercion>
+    <RedundantCondition>
+      <code><![CDATA[$state === 2]]></code>
+    </RedundantCondition>
     <RiskyTruthyFalsyComparison>
       <code><![CDATA[empty($ret->alias)]]></code>
       <code><![CDATA[empty($ret->alias)]]></code>
@@ -491,16 +484,13 @@
   </file>
   <file src="src/Parsers/OptionsArrays.php">
     <MixedArgument>
-      <code><![CDATA[$ret->options[$lastOptionId]['name']]]></code>
       <code><![CDATA[empty($lastOption[2]) ? [] : $lastOption[2]]]></code>
     </MixedArgument>
     <MixedArrayAccess>
       <code><![CDATA[$lastOption[1]]]></code>
       <code><![CDATA[$lastOption[1]]]></code>
-      <code><![CDATA[$lastOption[2]]]></code>
     </MixedArrayAccess>
     <MixedArrayOffset>
-      <code><![CDATA[$ret->options[$lastOptionId]]]></code>
       <code><![CDATA[$ret->options[$lastOptionId]]]></code>
       <code><![CDATA[$ret->options[$lastOptionId]]]></code>
       <code><![CDATA[$ret->options[$lastOptionId]]]></code>
@@ -521,10 +511,6 @@
       <code><![CDATA[$lastOption]]></code>
       <code><![CDATA[$lastOptionId]]></code>
     </MixedAssignment>
-    <MixedOperand>
-      <code><![CDATA[$ret->options[$lastOptionId]['expr']]]></code>
-      <code><![CDATA[$ret->options[$lastOptionId]['value']]]></code>
-    </MixedOperand>
     <MixedPropertyTypeCoercion>
       <code><![CDATA[$ret->options]]></code>
       <code><![CDATA[$ret->options]]></code>
@@ -538,28 +524,21 @@
       <code><![CDATA[$ret->options[$lastOptionId]['expr']]]></code>
       <code><![CDATA[$ret->options[$lastOptionId]['expr']]]></code>
       <code><![CDATA[$ret->options[$lastOptionId]['expr']]]></code>
-      <code><![CDATA[$ret->options[$lastOptionId]['expr']]]></code>
       <code><![CDATA[$ret->options[$lastOptionId]['name']]]></code>
       <code><![CDATA[$ret->options[$lastOptionId]['value']]]></code>
       <code><![CDATA[$ret->options[$lastOptionId]['value']]]></code>
-      <code><![CDATA[$ret->options[$lastOptionId]['value']]]></code>
     </PossiblyInvalidArrayOffset>
-    <PossiblyNullArgument>
-      <code><![CDATA[empty($lastOption[2]) ? [] : $lastOption[2]]]></code>
-    </PossiblyNullArgument>
     <PossiblyNullArrayAccess>
       <code><![CDATA[$lastOption[1]]]></code>
-      <code><![CDATA[$lastOption[2]]]></code>
     </PossiblyNullArrayAccess>
+    <PossiblyNullOperand>
+      <code><![CDATA[$ret->options[$lastOptionId]['value']]]></code>
+    </PossiblyNullOperand>
     <PropertyTypeCoercion>
       <code><![CDATA[$ret->options]]></code>
       <code><![CDATA[$ret->options]]></code>
       <code><![CDATA[$ret->options]]></code>
     </PropertyTypeCoercion>
-    <RiskyTruthyFalsyComparison>
-      <code><![CDATA[$lastOption]]></code>
-      <code><![CDATA[empty($lastOption[2])]]></code>
-    </RiskyTruthyFalsyComparison>
   </file>
   <file src="src/Parsers/ParameterDefinitions.php">
     <PropertyTypeCoercion>
@@ -567,20 +546,19 @@
     </PropertyTypeCoercion>
   </file>
   <file src="src/Parsers/PartitionDefinitions.php">
-    <PropertyTypeCoercion>
-      <code><![CDATA[$token->value]]></code>
+    <PossiblyInvalidPropertyAssignmentValue>
       <code><![CDATA[ArrayObjs::parse(
                         $parser,
                         $list,
                         ['type' => self::class],
                     )]]></code>
+    </PossiblyInvalidPropertyAssignmentValue>
+    <PropertyTypeCoercion>
+      <code><![CDATA[$token->value]]></code>
     </PropertyTypeCoercion>
     <RedundantCondition>
       <code><![CDATA[$state === 6]]></code>
     </RedundantCondition>
-    <UnusedVariable>
-      <code><![CDATA[$idx]]></code>
-    </UnusedVariable>
   </file>
   <file src="src/Parsers/References.php">
     <PossiblyInvalidPropertyFetch>
@@ -639,16 +617,6 @@
     </UndefinedMethod>
   </file>
   <file src="src/Statements/AlterStatement.php">
-    <MixedArgumentTypeCoercion>
-      <code><![CDATA[$tmp]]></code>
-    </MixedArgumentTypeCoercion>
-    <MixedAssignment>
-      <code><![CDATA[$altered]]></code>
-      <code><![CDATA[$tmp[]]]></code>
-    </MixedAssignment>
-    <MixedMethodCall>
-      <code><![CDATA[build]]></code>
-    </MixedMethodCall>
     <PossiblyNullIterator>
       <code><![CDATA[$this->altered]]></code>
     </PossiblyNullIterator>
@@ -675,19 +643,24 @@
     </PossiblyNullPropertyFetch>
   </file>
   <file src="src/Statements/CreateStatement.php">
-    <MixedArgument>
-      <code><![CDATA[$this->$field]]></code>
-    </MixedArgument>
-    <MixedOperand>
-      <code><![CDATA[$this->$field]]></code>
-    </MixedOperand>
     <PossiblyFalseOperand>
       <code><![CDATA[$brackets]]></code>
       <code><![CDATA[$brackets]]></code>
     </PossiblyFalseOperand>
+    <PossiblyInvalidPropertyAssignmentValue>
+      <code><![CDATA[ArrayObjs::parse(
+                                $parser,
+                                $list,
+                                ['type' => PartitionDefinitions::class],
+                            )]]></code>
+    </PossiblyInvalidPropertyAssignmentValue>
     <PossiblyNullArgument>
+      <code><![CDATA[$this->$field]]></code>
       <code><![CDATA[$this->parameters]]></code>
     </PossiblyNullArgument>
+    <PossiblyNullOperand>
+      <code><![CDATA[$this->$field]]></code>
+    </PossiblyNullOperand>
     <PossiblyNullPropertyFetch>
       <code><![CDATA[$field->references->table->database]]></code>
       <code><![CDATA[$field->references->table->table]]></code>
@@ -718,11 +691,6 @@
     <PropertyTypeCoercion>
       <code><![CDATA[$token->value]]></code>
       <code><![CDATA[$token->value]]></code>
-      <code><![CDATA[ArrayObjs::parse(
-                                $parser,
-                                $list,
-                                ['type' => PartitionDefinitions::class],
-                            )]]></code>
       <code><![CDATA[ArrayObjs::parse($parser, $list)]]></code>
     </PropertyTypeCoercion>
     <RiskyTruthyFalsyComparison>
@@ -736,18 +704,6 @@
     </RiskyTruthyFalsyComparison>
   </file>
   <file src="src/Statements/DeleteStatement.php">
-    <MixedAssignment>
-      <code><![CDATA[$fromExpr]]></code>
-    </MixedAssignment>
-    <MixedPropertyAssignment>
-      <code><![CDATA[$fromExpr]]></code>
-      <code><![CDATA[$fromExpr]]></code>
-      <code><![CDATA[$fromExpr]]></code>
-    </MixedPropertyAssignment>
-    <MixedPropertyFetch>
-      <code><![CDATA[$fromExpr->column]]></code>
-      <code><![CDATA[$fromExpr->table]]></code>
-    </MixedPropertyFetch>
     <PossiblyNullArgument>
       <code><![CDATA[$token->keyword]]></code>
     </PossiblyNullArgument>
@@ -779,6 +735,7 @@
     </PropertyTypeCoercion>
     <RedundantCondition>
       <code><![CDATA[$state === 3]]></code>
+      <code><![CDATA[$this->explainedColumn === null && $token->value !== null]]></code>
       <code><![CDATA[$token->value !== null]]></code>
     </RedundantCondition>
     <RiskyTruthyFalsyComparison>
@@ -798,9 +755,6 @@
     <ArgumentTypeCoercion>
       <code><![CDATA[$token->value]]></code>
     </ArgumentTypeCoercion>
-    <NoValue>
-      <code><![CDATA[$state]]></code>
-    </NoValue>
     <PossiblyInvalidPropertyAssignmentValue>
       <code><![CDATA[ArrayObjs::parse($parser, $list)]]></code>
     </PossiblyInvalidPropertyAssignmentValue>
@@ -816,12 +770,6 @@
       <code><![CDATA[$nextToken->token]]></code>
       <code><![CDATA[$nextToken->type]]></code>
     </PossiblyNullPropertyFetch>
-    <RedundantCondition>
-      <code><![CDATA[$state === 1]]></code>
-    </RedundantCondition>
-    <TypeDoesNotContainType>
-      <code><![CDATA[$state === 2]]></code>
-    </TypeDoesNotContainType>
   </file>
   <file src="src/Statements/LockStatement.php">
     <RedundantCondition>
@@ -890,15 +838,6 @@
     </PossiblyNullReference>
   </file>
   <file src="src/Statements/TransactionStatement.php">
-    <MixedAssignment>
-      <code><![CDATA[$statement]]></code>
-    </MixedAssignment>
-    <MixedMethodCall>
-      <code><![CDATA[build]]></code>
-    </MixedMethodCall>
-    <MixedOperand>
-      <code><![CDATA[$statement->build()]]></code>
-    </MixedOperand>
     <PossiblyNullIterator>
       <code><![CDATA[$this->statements]]></code>
     </PossiblyNullIterator>
@@ -941,38 +880,46 @@
     </RiskyTruthyFalsyComparison>
   </file>
   <file src="src/Tools/ContextGenerator.php">
-    <InvalidArrayOffset>
-      <code><![CDATA[$version[count($version) - 1]]]></code>
-    </InvalidArrayOffset>
     <MixedArgument>
-      <code><![CDATA[$file]]></code>
       <code><![CDATA[$words[$i]]]></code>
     </MixedArgument>
-    <MixedArrayAccess>
-      <code><![CDATA[$file[0]]]></code>
-    </MixedArrayAccess>
-    <MixedAssignment>
-      <code><![CDATA[$file]]></code>
-    </MixedAssignment>
-    <MixedOperand>
-      <code><![CDATA[$file]]></code>
-    </MixedOperand>
     <PossiblyFalseArgument>
       <code><![CDATA[file($file)]]></code>
     </PossiblyFalseArgument>
     <PossiblyFalseIterator>
       <code><![CDATA[$files]]></code>
     </PossiblyFalseIterator>
+    <PossiblyInvalidArrayOffset>
+      <code><![CDATA[$version[count($version) - 1]]]></code>
+    </PossiblyInvalidArrayOffset>
+    <TaintedFile>
+      <code><![CDATA[file($file)]]></code>
+      <code><![CDATA[file_put_contents(
+            $output . '/' . $class . '.php',
+            static::generate(
+                [
+                    'name' => $formattedName,
+                    'class' => $class,
+                    'link' => static::$links[$name],
+                    'keywords' => static::readWords(
+                        [
+                            $directory . '_common.txt',
+                            $directory . '_functions' . $file,
+                            $directory . $file,
+                        ],
+                    ),
+                ],
+            ),
+        )]]></code>
+      <code><![CDATA[scandir($input)]]></code>
+    </TaintedFile>
+    <TaintedSSRF>
+      <code><![CDATA[file($file)]]></code>
+    </TaintedSSRF>
   </file>
   <file src="src/Tools/TestGenerator.php">
-    <MixedAssignment>
-      <code><![CDATA[$file]]></code>
-    </MixedAssignment>
     <MixedOperand>
       <code><![CDATA[$debug]]></code>
-      <code><![CDATA[$file]]></code>
-      <code><![CDATA[$file]]></code>
-      <code><![CDATA[$file]]></code>
     </MixedOperand>
     <PossiblyFalseIterator>
       <code><![CDATA[$files]]></code>
@@ -986,6 +933,25 @@
       <code><![CDATA[empty($parser->errors)]]></code>
       <code><![CDATA[empty($query)]]></code>
     </RiskyTruthyFalsyComparison>
+    <TaintedFile>
+      <code><![CDATA[file_get_contents($input)]]></code>
+      <code><![CDATA[file_put_contents($debug, print_r($test, true))]]></code>
+      <code><![CDATA[file_put_contents($output, $encoded)]]></code>
+      <code><![CDATA[mkdir($debugFile)]]></code>
+      <code><![CDATA[mkdir($outputFile)]]></code>
+      <code><![CDATA[scandir($input)]]></code>
+    </TaintedFile>
+    <TaintedHtml>
+      <code><![CDATA[echo sprintf("Building test for %s...\n", $inputFile);]]></code>
+      <code><![CDATA[echo sprintf("Test for %s already built!\n", $inputFile);]]></code>
+    </TaintedHtml>
+    <TaintedSSRF>
+      <code><![CDATA[file_get_contents($input)]]></code>
+    </TaintedSSRF>
+    <TaintedTextWithQuotes>
+      <code><![CDATA[echo sprintf("Building test for %s...\n", $inputFile);]]></code>
+      <code><![CDATA[echo sprintf("Test for %s already built!\n", $inputFile);]]></code>
+    </TaintedTextWithQuotes>
   </file>
   <file src="src/Utils/BufferedQuery.php">
     <PossiblyNullOperand>
@@ -1016,6 +982,24 @@
       <code><![CDATA[$stdIn]]></code>
       <code><![CDATA[$stdIn]]></code>
     </RiskyTruthyFalsyComparison>
+    <TaintedHtml>
+      <code><![CDATA[$token->token]]></code>
+      <code><![CDATA[$token->value]]></code>
+      <code><![CDATA[echo Formatter::format(
+                $params['q'],
+                new FormattingOptions(type: $params['f']),
+            );]]></code>
+      <code><![CDATA[echo implode("\n", $output);]]></code>
+    </TaintedHtml>
+    <TaintedTextWithQuotes>
+      <code><![CDATA[$token->token]]></code>
+      <code><![CDATA[$token->value]]></code>
+      <code><![CDATA[echo Formatter::format(
+                $params['q'],
+                new FormattingOptions(type: $params['f']),
+            );]]></code>
+      <code><![CDATA[echo implode("\n", $output);]]></code>
+    </TaintedTextWithQuotes>
   </file>
   <file src="src/Utils/Error.php">
     <PossiblyNullArgument>
@@ -1026,6 +1010,9 @@
     <RedundantConditionGivenDocblockType>
       <code><![CDATA[$obj instanceof Parser]]></code>
     </RedundantConditionGivenDocblockType>
+    <RedundantNullsafeOperator>
+      <code><![CDATA[$err->token?->token]]></code>
+    </RedundantNullsafeOperator>
   </file>
   <file src="src/Utils/ForeignKey.php">
     <PossiblyUnusedProperty>
@@ -1044,6 +1031,9 @@
       <code><![CDATA[JoinKeyword::JOINS[$list->tokens[$list->idx - 4]->value]]]></code>
       <code><![CDATA[JoinKeyword::JOINS[$list->tokens[$list->idx - 6]->value]]]></code>
       <code><![CDATA[JoinKeyword::JOINS[$prev->value]]]></code>
+      <code><![CDATA[self::$inlineClauses[$lastClause]]]></code>
+      <code><![CDATA[self::$inlineClauses[$lastClause]]]></code>
+      <code><![CDATA[self::$shortClauses[$lastClause]]]></code>
     </InvalidArrayOffset>
     <MixedArgument>
       <code><![CDATA[$text]]></code>
@@ -1053,16 +1043,6 @@
       <code><![CDATA[$text]]></code>
       <code><![CDATA[$text]]></code>
     </MixedArgument>
-    <MixedArrayOffset>
-      <code><![CDATA[self::$inlineClauses[$lastClause]]]></code>
-      <code><![CDATA[self::$inlineClauses[$lastClause]]]></code>
-      <code><![CDATA[self::$shortClauses[$lastClause]]]></code>
-    </MixedArrayOffset>
-    <MixedArrayTypeCoercion>
-      <code><![CDATA[self::$inlineClauses[$lastClause]]]></code>
-      <code><![CDATA[self::$inlineClauses[$lastClause]]]></code>
-      <code><![CDATA[self::$shortClauses[$lastClause]]]></code>
-    </MixedArrayTypeCoercion>
     <MixedAssignment>
       <code><![CDATA[$blocksLineEndings[]]]></code>
       <code><![CDATA[$lineEnded]]></code>
@@ -1085,9 +1065,6 @@
       <code><![CDATA[$indent]]></code>
       <code><![CDATA[array_pop($blocksLineEndings)]]></code>
     </PossiblyNullOperand>
-    <RiskyTruthyFalsyComparison>
-      <code><![CDATA[$lineEnded]]></code>
-    </RiskyTruthyFalsyComparison>
   </file>
   <file src="src/Utils/Query.php">
     <InvalidNullableReturnType>
@@ -1096,30 +1073,16 @@
     <MixedArrayOffset>
       <code><![CDATA[$tableAliases[$expr->table]]]></code>
     </MixedArrayOffset>
-    <MixedAssignment>
-      <code><![CDATA[$expr]]></code>
-      <code><![CDATA[$expressions[]]]></code>
-      <code><![CDATA[$rename]]></code>
-      <code><![CDATA[$ret[]]]></code>
-    </MixedAssignment>
-    <MixedMethodCall>
-      <code><![CDATA[build]]></code>
-    </MixedMethodCall>
-    <MixedPropertyAssignment>
-      <code><![CDATA[$expr]]></code>
-      <code><![CDATA[$expr]]></code>
-    </MixedPropertyAssignment>
-    <MixedPropertyFetch>
-      <code><![CDATA[$expr->table]]></code>
-      <code><![CDATA[$rename->old]]></code>
-    </MixedPropertyFetch>
-    <MixedReturnTypeCoercion>
-      <code><![CDATA[$ret]]></code>
-      <code><![CDATA[array<int, string>]]></code>
-    </MixedReturnTypeCoercion>
     <NullableReturnStatement>
       <code><![CDATA[$i]]></code>
     </NullableReturnStatement>
+    <PossiblyInvalidMethodCall>
+      <code><![CDATA[build]]></code>
+    </PossiblyInvalidMethodCall>
+    <PossiblyInvalidPropertyAssignment>
+      <code><![CDATA[$expr]]></code>
+      <code><![CDATA[$expr]]></code>
+    </PossiblyInvalidPropertyAssignment>
     <PossiblyNullArrayOffset>
       <code><![CDATA[$clauses]]></code>
       <code><![CDATA[$clauses]]></code>
@@ -1146,6 +1109,7 @@
     <RiskyTruthyFalsyComparison>
       <code><![CDATA[empty($expr->function)]]></code>
       <code><![CDATA[empty($expr->subquery)]]></code>
+      <code><![CDATA[empty($expr->table)]]></code>
       <code><![CDATA[empty($statement->group)]]></code>
       <code><![CDATA[empty($statement->group)]]></code>
       <code><![CDATA[empty($statement->having)]]></code>
@@ -1184,10 +1148,854 @@
       <code><![CDATA[empty($statement->fields)]]></code>
     </RiskyTruthyFalsyComparison>
   </file>
+  <file src="tests/Builder/AlterStatementTest.php">
+    <UnspecificEqualsAssertion>
+      <code><![CDATA[$this->assertEquals(
+            "ALTER TABLE t1 ADD PARTITION (\n" .
+            "PARTITION p3 VALUES LESS THAN (2002)\n" .
+            ')',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'ALTER TABLE p PARTITION BY  LINEAR KEY ALGORITHM=2 (id) PARTITIONS 32',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'ALTER TABLE t1 DROP PARTITION  p0, p1',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'ALTER TABLE trips PARTITION BY  RANGE (MONTH(trip_date))  (' . "\n"
+            . 'PARTITION p01 VALUES LESS THAN (02),' . "\n"
+            . 'PARTITION p02 VALUES LESS THAN (03),' . "\n"
+            . 'PARTITION p03 VALUES LESS THAN (04),' . "\n"
+            . 'PARTITION p04 VALUES LESS THAN (05),' . "\n"
+            . 'PARTITION p05 VALUES LESS THAN (06),' . "\n"
+            . 'PARTITION p06 VALUES LESS THAN (07),' . "\n"
+            . 'PARTITION p07 VALUES LESS THAN (08),' . "\n"
+            . 'PARTITION p08 VALUES LESS THAN (09),' . "\n"
+            . 'PARTITION p09 VALUES LESS THAN (10),' . "\n"
+            . 'PARTITION p10 VALUES LESS THAN (11),' . "\n"
+            . 'PARTITION p11 VALUES LESS THAN (12),' . "\n"
+            . 'PARTITION p12 VALUES LESS THAN (13),' . "\n"
+            . 'PARTITION pmaxval VALUES LESS THAN MAXVALUE' . "\n"
+            . ')',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals($expectedQuery, $stmt->build())]]></code>
+      <code><![CDATA[$this->assertEquals($expectedQuery, $stmt->build())]]></code>
+      <code><![CDATA[$this->assertEquals($query, $stmt->build())]]></code>
+      <code><![CDATA[$this->assertEquals($query, $stmt->build())]]></code>
+      <code><![CDATA[$this->assertEquals($query, $stmt->build())]]></code>
+      <code><![CDATA[$this->assertEquals($query, $stmt->build())]]></code>
+      <code><![CDATA[$this->assertEquals($query, $stmt->build())]]></code>
+      <code><![CDATA[$this->assertEquals($query, $stmt->build())]]></code>
+      <code><![CDATA[$this->assertEquals('ALTER TABLE t1 PARTITION BY  HASH(id) PARTITIONS 8', $stmt->build())]]></code>
+    </UnspecificEqualsAssertion>
+  </file>
+  <file src="tests/Builder/CallStatementTest.php">
+    <UnspecificEqualsAssertion>
+      <code><![CDATA[$this->assertEquals($query . '()', $stmt->build())]]></code>
+      <code><![CDATA[$this->assertEquals($query . '()', $stmt->build())]]></code>
+      <code><![CDATA[$this->assertEquals($query, $stmt->build())]]></code>
+      <code><![CDATA[$this->assertEquals($query, $stmt->build())]]></code>
+      <code><![CDATA[$this->assertEquals('CALL e("foo")', $stmt->build())]]></code>
+      <code><![CDATA[$this->assertEquals('CALL e()', $stmt->build())]]></code>
+      <code><![CDATA[$this->assertEquals('CALL e()', $stmt->build())]]></code>
+      <code><![CDATA[$this->assertEquals('CALL f()', $stmt->build())]]></code>
+      <code><![CDATA[$this->assertEquals('CALL f()', $stmt->build())]]></code>
+      <code><![CDATA[$this->assertEquals('CALL f()', $stmt->build())]]></code>
+      <code><![CDATA[$this->assertEquals('CALL mydb.foo(@bar,@baz)', $stmt->build())]]></code>
+    </UnspecificEqualsAssertion>
+  </file>
+  <file src="tests/Builder/CreateStatementTest.php">
+    <UnspecificEqualsAssertion>
+      <code><![CDATA[$this->assertEquals(
+            "CREATE TABLE IF NOT EXISTS t1 (\n" .
+            "  `c1` int(11) NOT NULL DEFAULT '0' COMMENT 'xxx'\n" .
+            ') ENGINE=MyISAM',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            "CREATE TABLE IF NOT EXISTS t1 (\n" .
+            "  `c1` varchar(11) NOT NULL DEFAULT '0' COLLATE 'utf8_czech_ci' COMMENT 'xxx'\n" .
+            ') ENGINE=MyISAM',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            "CREATE TABLE `test` (\n" .
+            "  `id` int(11) UNSIGNED NOT NULL AUTO_INCREMENT,\n" .
+            "  PRIMARY KEY (`id`)\n" .
+            ') ',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            "CREATE TABLE `wp_audio` (\n" .
+            "  `somedata` int(11) DEFAULT NULL COMMENT 'ma data',\n" .
+            "  `someinfo` int(11) DEFAULT NULL COMMENT 'ma info'\n" .
+            ') ',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            "CREATE TABLE users (\n  `user_id` int\n) PAGE_COMPRESSED=1 PAGE_COMPRESSION_LEVEL=9",
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            $tableBody,
+            CreateDefinitions::buildAll($stmt->fields),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            $tableBody,
+            CreateDefinitions::buildAll($stmt->fields),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'CREATE DATABASE `mydb` ' .
+            'DEFAULT CHARACTER SET=utf8 DEFAULT COLLATE=utf8_general_ci',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'CREATE FUNCTION test (IN `i` INT) RETURNS VARCHAR ' .
+            ' BEGIN ' .
+            'DECLARE name VARCHAR DEFAULT ""; ' .
+            'SELECT name INTO name FROM employees WHERE id = i; ' .
+            'RETURN name; ' .
+            'END',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'CREATE OR REPLACE VIEW myView (vid, vfirstname) AS  ' .
+            'SELECT id, first_name FROM employee WHERE id = 1 ',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'CREATE OR REPLACE VIEW myView (vid, vfirstname) AS  ' .
+            'SELECT id, first_name, FROMzz employee WHERE id = 1 ' .
+            'UNION ' .
+            'SELECT id, first_name, FROMzz employee WHERE id = 2  ',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'CREATE OR REPLACE VIEW myView (vid, vfirstname) AS  ' .
+            'SELECT id, first_name, FROMzz employee WHERE id = 1 ',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'CREATE OR REPLACE VIEW xviewmytable  AS SELECT mytable.id '
+            . 'AS `id`, mytable.personid AS `personid` FROM mytable '
+            . 'WHERE (mytable.birth > \'1990-01-19\') GROUP BY mytable.personid ',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'CREATE SCHEMA `mydb` ' .
+            'DEFAULT CHARACTER SET=utf8 DEFAULT COLLATE=utf8_general_ci',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'CREATE TABLE `entries` '
+            . $tableBody
+            . ' ENGINE=InnoDB AUTO_INCREMENT=4465 DEFAULT CHARSET=utf8 TABLESPACE `innodb_system`',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'CREATE TABLE `page_rebuild_control` '
+            . $tableBody
+            . ' ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'CREATE TABLE new_tbl SELECT * FROM orig_tbl',
+            $parser->statements[0]->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'CREATE TABLE table_name WITH' .
+            ' cte(col1) AS (SELECT 1 UNION ALL SELECT 2)' .
+            ' SELECT col1 FROM cte',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'CREATE TRIGGER ins_sum BEFORE INSERT ON account ' .
+            'FOR EACH ROW SET @sum = @sum + NEW.amount',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'CREATE USER "jeffrey"@"localhost" IDENTIFIED BY "mypass"',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'CREATE VIEW `view_programlevelpartner`  AS SELECT `p`.`country_id`'
+            . ' AS `country_id` FROM `program_level_partner` AS `p` ORDER BY `p`.`id` ASC ',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'CREATE VIEW `view_zg_bycountry`  AS '
+            . 'SELECT `d`.`zg_id` FROM `view_zg_value` AS `d` GROUP BY `d`.`ind_id` ',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'CREATE VIEW myView (vid, vfirstname) AS  ' .
+            'SELECT id, first_name FROM employee WHERE id = 1 ',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'CREATE VIEW number_sequence_view  AS'
+                . ' WITH RECURSIVE number_sequence AS ('
+                . 'SELECT 1 AS `number`'
+                . ' UNION ALL'
+                . ' SELECT `number`+ 1'
+                . ' FROM number_sequence'
+                . ' WHERE `number` < 5'
+                . ')'
+                . ' SELECT * FROM number_sequence ',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'CREATE VIEW withclause  AS '
+            . 'WITH cte AS ('
+                . 'SELECT p.name, p.shape '
+                . 'FROM gis_all AS `p`'
+            . ') '
+            . 'SELECT cte.* '
+            . 'FROM cte '
+            . 'CROSS JOIN gis_all ',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'CREATE VIEW withclause2  AS '
+            . 'WITH cte AS ('
+                . 'SELECT p.name, p.shape'
+                . ' FROM gis_all AS `p`'
+            . '), cte2 AS ('
+                . 'SELECT p.name AS `n2`, p.shape AS `sh2`'
+                . ' FROM gis_all AS `p`'
+            . ')'
+            . ' SELECT cte.*, cte2.* '
+            . 'FROM cte, cte2'
+            . ' CROSS JOIN gis_all ',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'CREATE view view_name  AS WITH aa(col1)'
+            . ' AS (SELECT 1 UNION ALL SELECT 2) SELECT col1 FROM cte AS `d`  ',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            // TODO: fix with https://github.com/phpmyadmin/sql-parser/issues/256
+            "CREATE TABLE tab1 (\n  `col1` timestamp DEFAULT NULL\n) ",
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals($query, $parser->statements[0]->build())]]></code>
+      <code><![CDATA[$this->assertEquals($query, $parser->statements[0]->build())]]></code>
+      <code><![CDATA[$this->assertEquals($query, $parser->statements[0]->build())]]></code>
+      <code><![CDATA[$this->assertEquals($query, $parser->statements[0]->build())]]></code>
+      <code><![CDATA[$this->assertEquals($query, $parser->statements[0]->build())]]></code>
+      <code><![CDATA[$this->assertEquals($query, $stmt->build())]]></code>
+      <code><![CDATA[$this->assertEquals($sql, $parser->statements[0]->build())]]></code>
+    </UnspecificEqualsAssertion>
+  </file>
+  <file src="tests/Builder/DeleteStatementTest.php">
+    <UnspecificEqualsAssertion>
+      <code><![CDATA[$this->assertEquals($query, $stmt->build())]]></code>
+      <code><![CDATA[$this->assertEquals($query, $stmt->build())]]></code>
+      <code><![CDATA[$this->assertEquals($query, $stmt->build())]]></code>
+      <code><![CDATA[$this->assertEquals($query, $stmt->build())]]></code>
+      <code><![CDATA[$this->assertEquals($query, $stmt->build())]]></code>
+      <code><![CDATA[$this->assertEquals($query, $stmt->build())]]></code>
+      <code><![CDATA[$this->assertEquals($query, $stmt->build())]]></code>
+      <code><![CDATA[$this->assertEquals($query, $stmt->build())]]></code>
+      <code><![CDATA[$this->assertEquals($query, $stmt->build())]]></code>
+      <code><![CDATA[$this->assertEquals($query, $stmt->build())]]></code>
+    </UnspecificEqualsAssertion>
+  </file>
+  <file src="tests/Builder/ExplainStatementTest.php">
+    <UnspecificEqualsAssertion>
+      <code><![CDATA[$this->assertEquals(
+            'ANALYZE SELECT * FROM tablename',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'DESC ANALYZE SELECT * FROM tablename',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'DESC FOR CONNECTION 458',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'DESCRIBE `db`.`tablename` `col%me`',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'DESCRIBE `tablename` `col%me`',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'DESCRIBE `tablename` `colname`',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'DESCRIBE `tablename`',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'EXPLAIN ANALYZE SELECT * FROM tablename',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'EXPLAIN FORMAT=TREE SELECT * FROM db',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'EXPLAIN SELECT * FROM test',
+            $stmt->build(),
+        )]]></code>
+    </UnspecificEqualsAssertion>
+  </file>
   <file src="tests/Builder/InsertStatementTest.php">
     <InvalidArgument>
-      <code><![CDATA[testBuilder]]></code>
+      <code><![CDATA[#[DataProvider('providerForTestBuilder')]]]></code>
     </InvalidArgument>
+    <UnspecificEqualsAssertion>
+      <code><![CDATA[self::assertEquals($sql, $stmt->build())]]></code>
+      <code><![CDATA[self::assertEquals('INSERT INTO foo("bar", "baz") VALUES (\'bar\', \'baz\')', $stmt->build())]]></code>
+    </UnspecificEqualsAssertion>
+  </file>
+  <file src="tests/Builder/LoadStatementTest.php">
+    <UnspecificEqualsAssertion>
+      <code><![CDATA[$this->assertEquals(
+            'LOAD DATA  INFILE \'/tmp/test.txt\' '
+            . 'INTO TABLE test FIELDS TERMINATED BY '
+            . '\',\' IGNORE 1 LINES',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'LOAD DATA  INFILE \'/tmp/test.txt\' IGNORE '
+            . 'INTO TABLE test '
+            . 'CHARACTER SET \'utf8\' '
+            . 'COLUMNS TERMINATED BY \',\' '
+            . 'LINES TERMINATED BY \';\' '
+            . 'IGNORE 1 LINES (col1, col2) SET @a = 1',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'LOAD DATA  INFILE \'/tmp/test.txt\' IGNORE '
+            . 'INTO TABLE test PARTITION (p0, p1, p2) CHARACTER SET \'utf8\' '
+            . 'COLUMNS TERMINATED BY \',\' LINES TERMINATED BY \';\' '
+            . 'IGNORE 1 LINES (col1, col2) SET @a = 1',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'LOAD DATA  INFILE \'/tmp/test.txt\' REPLACE '
+            . 'INTO TABLE test COLUMNS TERMINATED BY \',\' IGNORE 1 ROWS',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'LOAD DATA  INFILE \'employee3.txt\' '
+            . 'INTO TABLE employee FIELDS TERMINATED BY '
+            . '\',\' ENCLOSED BY \'"\'',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'LOAD DATA CONCURRENT INFILE '
+            . '\'employee1.txt\' INTO TABLE employee',
+            $stmt->build(),
+        )]]></code>
+    </UnspecificEqualsAssertion>
+  </file>
+  <file src="tests/Builder/LockStatementTest.php">
+    <UnspecificEqualsAssertion>
+      <code><![CDATA[$this->assertEquals($query, $stmt->build())]]></code>
+      <code><![CDATA[$this->assertEquals($query, $stmt->build())]]></code>
+      <code><![CDATA[$this->assertEquals($query, $stmt->build())]]></code>
+      <code><![CDATA[$this->assertEquals($query, $stmt->build())]]></code>
+      <code><![CDATA[$this->assertEquals($query, $stmt->build())]]></code>
+      <code><![CDATA[$this->assertEquals($query, $stmt->build())]]></code>
+      <code><![CDATA[$this->assertEquals($query, $stmt->build())]]></code>
+    </UnspecificEqualsAssertion>
+  </file>
+  <file src="tests/Builder/PurgeStatementTest.php">
+    <UnspecificEqualsAssertion>
+      <code><![CDATA[$this->assertEquals($query, $stmt->build())]]></code>
+      <code><![CDATA[$this->assertEquals($query, $stmt->build())]]></code>
+    </UnspecificEqualsAssertion>
+  </file>
+  <file src="tests/Builder/RenameStatementTest.php">
+    <UnspecificEqualsAssertion>
+      <code><![CDATA[$this->assertEquals(
+            $query,
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            $query,
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            $query,
+            $stmt->build(),
+        )]]></code>
+    </UnspecificEqualsAssertion>
+  </file>
+  <file src="tests/Builder/ReplaceStatementTest.php">
+    <UnspecificEqualsAssertion>
+      <code><![CDATA[$this->assertEquals(
+            'REPLACE DELAYED INTO tbl(`col1`, `col2`, `col3`) SELECT col1, col2, col3 FROM tbl2',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'REPLACE INTO tbl(`col1`, `col2`, `col3`) SELECT col1, col2, col3 FROM tbl2',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'REPLACE INTO tbl(`col1`, `col2`, `col3`) SET col1 = 1, col2 = "str", col3 = 3.14',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'REPLACE INTO tbl(`col1`, `col2`, `col3`) VALUES (1, "str", 3.14)',
+            $stmt->build(),
+        )]]></code>
+    </UnspecificEqualsAssertion>
+  </file>
+  <file src="tests/Builder/SelectStatementTest.php">
+    <UnspecificEqualsAssertion>
+      <code><![CDATA[$this->assertEquals(
+            $query,
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            $query,
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            $query,
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            $query,
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            $query,
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            $query,
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            $query,
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            $query,
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'SELECT * FROM `world_borders` GROUP BY CASE '
+            . 'WHEN REGION = 2 THEN 99 '
+            . 'WHEN REGION > 3 THEN REGION+1 '
+            . 'ELSE 100 END LIMIT 0, 300',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'SELECT * FROM `world_borders` ORDER BY CASE '
+            . 'WHEN REGION = 2 THEN 99 '
+            . 'WHEN REGION > 3 THEN REGION+1 '
+            . 'ELSE 100 END ASC LIMIT 0, 300',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'SELECT * FROM t1 LEFT JOIN (t2, t3, t4) '
+            . 'ON (t2.a=t1.a AND t3.b=t1.b AND t4.c=t1.c)',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'SELECT 1 UNION SELECT 2',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'SELECT first_name FROM `actor` LIMIT 1, 2',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'SELECT sgu.id, sgu.email_address FROM `sf_guard_user` AS `sgu` '
+            . 'RIGHT JOIN `student_course_booking` AS `scb` ON sgu.id = scb.user_id '
+            . 'WHERE `has_found_course` = \'1\' '
+            . 'GROUP BY scb.id, YEAR(scb.dob) LIMIT 0, 300',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'SELECT sgu.id, sgu.email_address FROM `sf_guard_user` AS `sgu` '
+            . 'RIGHT JOIN `student_course_booking` AS `scb` ON sgu.id = scb.user_id '
+            . 'WHERE `has_found_course` = \'1\' '
+            . 'GROUP BY scb.id, YEAR(scb.dob) LIMIT 0, 300',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'SELECT sgu.id, sgu.email_address FROM `sf_guard_user` AS `sgu` '
+            . 'RIGHT JOIN `student_course_booking` AS `scb` ON sgu.id = scb.user_id '
+            . 'WHERE `has_found_course` = \'1\' GROUP BY sgu.id '
+            . 'ORDER BY scb.id ASC LIMIT 0, 300',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'SELECT sgu.id, sgu.email_address FROM `sf_guard_user` AS `sgu` '
+            . 'RIGHT JOIN `student_course_booking` AS `scb` ON sgu.id = scb.user_id '
+            . 'WHERE `has_found_course` = \'1\' GROUP BY sgu.id '
+            . 'ORDER BY scb.id DESC LIMIT 0, 300',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'SELECT sgu.id, sgu.email_address FROM `sf_guard_user` AS `sgu` '
+            . 'RIGHT JOIN `student_course_booking` AS `scb` ON sgu.id = scb.user_id '
+            . 'WHERE `has_found_course` = \'1\' GROUP BY sgu.id '
+            . 'ORDER BY scb.id DESC, YEAR(scb.dob) ASC LIMIT 0, 300',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'SELECT sgu.id, sgu.email_address FROM `sf_guard_user` AS `sgu` '
+            . 'RIGHT JOIN `student_course_booking` AS `scb` ON sgu.id = scb.user_id '
+            . 'WHERE `has_found_course` = \'1\' GROUP BY sgu.id '
+            . 'ORDER BY scb.id DESC, scb.order ASC LIMIT 0, 300',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals("SELECT 'a' NOT REGEXP '^[a-d]'", $stmt->build())]]></code>
+      <code><![CDATA[$this->assertEquals("SELECT 'a' RLIKE 'a'", $stmt->build())]]></code>
+      <code><![CDATA[$this->assertEquals('SELECT * FROM some_table ORDER BY some_col IS NOT NULL ASC', $stmt->build())]]></code>
+      <code><![CDATA[$this->assertEquals('SELECT * FROM some_table ORDER BY some_col IS NULL DESC', $stmt->build())]]></code>
+      <code><![CDATA[$this->assertEquals('SELECT 1 BETWEEN 0 AND 2', $stmt->build())]]></code>
+      <code><![CDATA[$this->assertEquals('SELECT NOT 1', $stmt->build())]]></code>
+      <code><![CDATA[$this->assertEquals('SELECT NULL IS NULL', $stmt->build())]]></code>
+      <code><![CDATA[$this->assertEquals('SELECT `test3`.`t1` is not null AS `is_not_null` FROM `test3`', $stmt->build())]]></code>
+      <code><![CDATA[$this->assertEquals('SELECT test3.t1 is null AS `col1` FROM test3', $stmt->build())]]></code>
+    </UnspecificEqualsAssertion>
+  </file>
+  <file src="tests/Builder/SetStatementTest.php">
+    <UnspecificEqualsAssertion>
+      <code><![CDATA[$this->assertEquals(
+            $query,
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            $query,
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            $query,
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'SET  @@sql_mode = \'TRADITIONAL\'',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'SET  sql_mode = \'TRADITIONAL\'',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'SET GLOBAL sql_mode = \'TRADITIONAL\'',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'SET GLOBAL sql_mode = \'TRADITIONAL\'',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'SET NAMES \'utf8\'  COLLATE \'utf8_general_ci\'',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'SET NAMES \'utf8\'  DEFAULT',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'SET PERSIST sql_mode = \'TRADITIONAL\'',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'SET PERSIST sql_mode = \'TRADITIONAL\'',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'SET PERSIST_ONLY sql_mode = \'TRADITIONAL\'',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'SET PERSIST_ONLY sql_mode = \'TRADITIONAL\'',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'SET SESSION sql_mode = \'TRADITIONAL\'',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'SET SESSION sql_mode = \'TRADITIONAL\'',
+            $stmt->build(),
+        )]]></code>
+    </UnspecificEqualsAssertion>
+  </file>
+  <file src="tests/Builder/StatementTest.php">
+    <UnspecificEqualsAssertion>
+      <code><![CDATA[$this->assertEquals(
+            'SELECT DISTINCT `sakila`.`film`.`film_id` AS `fid`, COUNT(film_id) ' .
+            'FROM `film`, `actor` ' .
+            'WHERE film_id > 10 OR actor.age > 25 ' .
+            'LIMIT 10, 1',
+            (string) $stmt,
+        )]]></code>
+    </UnspecificEqualsAssertion>
+  </file>
+  <file src="tests/Builder/TransactionStatementTest.php">
+    <UnspecificEqualsAssertion>
+      <code><![CDATA[$this->assertEquals(
+            'START TRANSACTION;' .
+            'SELECT @A:=SUM(salary) FROM table1 WHERE type=1;' .
+            'UPDATE table2 SET summary = @A WHERE type=1;' .
+            'COMMIT',
+            $stmt->build(),
+        )]]></code>
+    </UnspecificEqualsAssertion>
+  </file>
+  <file src="tests/Builder/TruncateStatementTest.php">
+    <UnspecificEqualsAssertion>
+      <code><![CDATA[$this->assertEquals($query, $stmt->build())]]></code>
+      <code><![CDATA[$this->assertEquals($query, $stmt->build())]]></code>
+      <code><![CDATA[$this->assertEquals($query, $stmt->build())]]></code>
+    </UnspecificEqualsAssertion>
+  </file>
+  <file src="tests/Builder/UpdateStatementTest.php">
+    <UnspecificEqualsAssertion>
+      <code><![CDATA[$this->assertEquals(
+            'UPDATE user AS `u` INNER JOIN user_detail AS `ud` ON u.id = ud.user_id SET ud.ip = \'33\' WHERE u.id = 1',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'UPDATE user AS `u` JOIN user_detail AS `ud` ON u.id = ud.user_id SET ud.ip = \'33\' WHERE u.id = 1',
+            $stmt->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'UPDATE user AS `u` LEFT JOIN user_detail AS `ud` ON u.id = ud.user_id SET ud.ip = \'33\' WHERE u.id = 1',
+            $stmt->build(),
+        )]]></code>
+    </UnspecificEqualsAssertion>
+  </file>
+  <file src="tests/Components/Array2dTest.php">
+    <UnspecificEqualsAssertion>
+      <code><![CDATA[$this->assertEquals(
+            '(1, 2), (3, 4), (5, 6)',
+            ArrayObjs::buildAll($arrays),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            '2 values were expected, but found 1.',
+            $parser->errors[0]->getMessage(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'An opening bracket followed by a set of values was expected.',
+            $parser->errors[0]->getMessage(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'An opening bracket followed by a set of values was expected.',
+            $parser->errors[0]->getMessage(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'An opening bracket followed by a set of values was expected.',
+            $parser->errors[0]->getMessage(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals('A closing bracket was expected.', $parser->errors[0]->getMessage())]]></code>
+      <code><![CDATA[$this->assertEquals('A closing bracket was expected.', $parser->errors[0]->getMessage())]]></code>
+    </UnspecificEqualsAssertion>
+  </file>
+  <file src="tests/Components/ArrayObjTest.php">
+    <UnspecificEqualsAssertion>
+      <code><![CDATA[$this->assertEquals('(a, b)', $component->build())]]></code>
+      <code><![CDATA[$this->assertEquals('(a, b)', $component->build())]]></code>
+    </UnspecificEqualsAssertion>
+  </file>
+  <file src="tests/Components/CaseExpressionTest.php">
+    <UnspecificEqualsAssertion>
+      <code><![CDATA[$this->assertEquals(
+            'CASE 1 WHEN 1 THEN "Some" ELSE "Other" END',
+            $component->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'CASE 1 WHEN 1 THEN "Some" WHEN 2 THEN "SomeOther" ELSE "Other" END',
+            $component->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'CASE 1 WHEN 1 THEN "Some" WHEN 2 THEN "SomeOther" END',
+            $component->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'CASE WHEN 1=1 THEN "India" ELSE "Other" END',
+            $component->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'CASE WHEN 1=1 THEN "Some" WHEN 1=2 THEN "SomeOther" ELSE "Other" END',
+            $component->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'CASE WHEN 1=1 THEN "Some" WHEN 1=2 THEN "SomeOther" END AS `foo`',
+            $component->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'CASE WHEN 1=1 THEN "Some" WHEN 1=2 THEN "SomeOther" END AS `foo`',
+            $component->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'CASE WHEN 1=1 THEN "Some" WHEN 1=2 THEN "SomeOther" END',
+            $component->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals('CASE END', $incompleteCaseExpressionComponent->build())]]></code>
+    </UnspecificEqualsAssertion>
+  </file>
+  <file src="tests/Components/ConditionTest.php">
+    <UnspecificEqualsAssertion>
+      <code><![CDATA[$this->assertEquals("`col` LIKE 'AND'", Conditions::buildAll($component))]]></code>
+      <code><![CDATA[$this->assertEquals('(id BETWEEN 10 AND 20)', $component[0]->expr)]]></code>
+      <code><![CDATA[$this->assertEquals('(id BETWEEN 30 AND 40)', $component[2]->expr)]]></code>
+      <code><![CDATA[$this->assertEquals('OR', $component[1]->expr)]]></code>
+      <code><![CDATA[$this->assertEquals('id = 10', $component[0]->expr)]]></code>
+    </UnspecificEqualsAssertion>
+  </file>
+  <file src="tests/Components/CreateDefinitionTest.php">
+    <UnspecificEqualsAssertion>
+      <code><![CDATA[$this->assertEquals(
+            'A closing bracket was expected.',
+            $parser->errors[0]->getMessage(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'An opening bracket was expected.',
+            $parser->errors[0]->getMessage(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'CONSTRAINT `fk_payment_customer` FOREIGN KEY (`customer_id`) ' .
+            'REFERENCES `customer` (`customer_id`) ON UPDATE CASCADE',
+            $parser->statements[0]->fields[1]->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'CONSTRAINT `fk_payment_customer` FOREIGN KEY (`customer_id`) ' .
+            'REFERENCES `customer` (`customer_id`) ON UPDATE CASCADE',
+            $parser->statements[0]->fields[2]->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            '`customer_id` smallint(5) UNSIGNED NOT NULL INVISIBLE',
+            $parser->statements[0]->fields[0]->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            '`public_name` varchar(120) COLLATE utf8_unicode_ci NOT NULL',
+            $parser->statements[1]->fields[2]->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            '`show_separators_two` tinyint(1) NOT NULL DEFAULT FALSE',
+            $parser->statements[1]->fields[6]->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            '`show_separators` tinyint(1) NOT NULL DEFAULT \'0\'',
+            $parser->statements[1]->fields[5]->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals("CREATE TABLE `user` (\n  `message2` text COMPRESSED\n) ", $stmt->build())]]></code>
+      <code><![CDATA[$this->assertEquals('FULLTEXT INDEX `indx` (`str`)', (string) $component[1])]]></code>
+    </UnspecificEqualsAssertion>
+  </file>
+  <file src="tests/Components/ExpressionTest.php">
+    <UnspecificEqualsAssertion>
+      <code><![CDATA[$this->assertEquals(
+            '1 + 2 AS `three`, 1 + 3 AS `four`',
+            Expressions::buildAll($component),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals($error, $errors[0][0])]]></code>
+    </UnspecificEqualsAssertion>
+  </file>
+  <file src="tests/Components/FunctionCallTest.php">
+    <UnspecificEqualsAssertion>
+      <code><![CDATA[$this->assertEquals('func(a, b)', $component->build())]]></code>
+      <code><![CDATA[$this->assertEquals('func(a, b)', $component->build())]]></code>
+    </UnspecificEqualsAssertion>
+  </file>
+  <file src="tests/Components/IntoKeywordTest.php">
+    <UnspecificEqualsAssertion>
+      <code><![CDATA[$this->assertEquals('@a1, @a2, @a3', $component->build())]]></code>
+      <code><![CDATA[$this->assertEquals('OUTFILE "/tmp/outfile.txt"', $component->build())]]></code>
+      <code><![CDATA[$this->assertEquals('tbl(`col1`, `col2`)', $component->build())]]></code>
+    </UnspecificEqualsAssertion>
+  </file>
+  <file src="tests/Components/JoinKeywordTest.php">
+    <UnspecificEqualsAssertion>
+      <code><![CDATA[$this->assertEquals(
+            'LEFT JOIN (t2 CROSS JOIN t3 CROSS JOIN t4) ' .
+            'ON (t2.a=t1.a AND t3.b=t1.b AND t4.c=t1.c)',
+            JoinKeywords::buildAll($component),
+        )]]></code>
+    </UnspecificEqualsAssertion>
+  </file>
+  <file src="tests/Components/LimitTest.php">
+    <UnspecificEqualsAssertion>
+      <code><![CDATA[$this->assertEquals('0, 1', $component->build())]]></code>
+      <code><![CDATA[$this->assertEquals('2, 1', $component->build())]]></code>
+    </UnspecificEqualsAssertion>
+  </file>
+  <file src="tests/Components/LockExpressionTest.php">
+    <UnspecificEqualsAssertion>
+      <code><![CDATA[$this->assertEquals(
+            'table1 AS `t1` READ LOCAL, table2 LOW_PRIORITY WRITE',
+            LockExpression::buildAll($component),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals($error, $errors[0][0])]]></code>
+    </UnspecificEqualsAssertion>
+  </file>
+  <file src="tests/Components/OptionsArrayTest.php">
+    <UnspecificEqualsAssertion>
+      <code><![CDATA[$this->assertEquals(
+            'ALL SQL_CALC_FOUND_ROWS MAX_STATEMENT_TIME=42',
+            $component->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'RECURSIVE',
+            $component->build(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals('(3 + 5)', (string) $sumValue)]]></code>
+    </UnspecificEqualsAssertion>
+  </file>
+  <file src="tests/Components/OrderKeywordTest.php">
+    <UnspecificEqualsAssertion>
+      <code><![CDATA[$this->assertEquals(
+            'a ASC, b DESC',
+            OrderKeywords::buildAll(
+                [
+                    new OrderKeyword(new Expression('a'), OrderSortKeyword::Asc),
+                    new OrderKeyword(new Expression('b'), OrderSortKeyword::Desc),
+                ],
+            ),
+        )]]></code>
+    </UnspecificEqualsAssertion>
+  </file>
+  <file src="tests/Components/ReferenceTest.php">
+    <UnspecificEqualsAssertion>
+      <code><![CDATA[$this->assertEquals('`tbl` (`id`)', $component->build())]]></code>
+    </UnspecificEqualsAssertion>
+  </file>
+  <file src="tests/Components/RenameOperationTest.php">
+    <UnspecificEqualsAssertion>
+      <code><![CDATA[$this->assertEquals('a TO b, c TO d', RenameOperations::buildAll($component))]]></code>
+    </UnspecificEqualsAssertion>
+  </file>
+  <file src="tests/Lexer/ContextTest.php">
+    <UnspecificEqualsAssertion>
+      <code><![CDATA[$this->assertEquals($context, Context::$loadedContext)]]></code>
+      <code><![CDATA[$this->assertEquals('"test"', Context::escape('test'))]]></code>
+      <code><![CDATA[$this->assertEquals('PhpMyAdmin\\SqlParser\\Contexts\\Context' . $context, Context::$loadedContext)]]></code>
+      <code><![CDATA[$this->assertEquals('PhpMyAdmin\\SqlParser\\Contexts\\Context' . $expected, Context::$loadedContext)]]></code>
+      <code><![CDATA[$this->assertEquals('PhpMyAdmin\\SqlParser\\Contexts\\ContextMySql50700', Context::$loadedContext)]]></code>
+      <code><![CDATA[$this->assertEquals('`$test`', Context::escape('$test'))]]></code>
+      <code><![CDATA[$this->assertEquals('`123`', Context::escape('123'))]]></code>
+      <code><![CDATA[$this->assertEquals('`te st`', Context::escape('te st'))]]></code>
+      <code><![CDATA[$this->assertEquals('`te.st`', Context::escape('te.st'))]]></code>
+      <code><![CDATA[$this->assertEquals('`test`', Context::escape('test'))]]></code>
+      <code><![CDATA[$this->assertEquals('test', Context::escape('test'))]]></code>
+    </UnspecificEqualsAssertion>
+  </file>
+  <file src="tests/Lexer/TokenTest.php">
+    <UnspecificEqualsAssertion>
+      <code><![CDATA[$this->assertEquals(' \r \n \t ', $token->getInlineToken())]]></code>
+    </UnspecificEqualsAssertion>
   </file>
   <file src="tests/Lexer/TokensListTest.php">
     <InvalidArgument>
@@ -1195,6 +2003,10 @@
       <code><![CDATA[$list]]></code>
       <code><![CDATA[$list]]></code>
     </InvalidArgument>
+    <UnspecificEqualsAssertion>
+      <code><![CDATA[$this->assertEquals('SELECT * FROM `test` WHERE name=fa', $list->build())]]></code>
+      <code><![CDATA[$this->assertEquals('SELECT * FROM `test` WHERE name=fa', TokensList::buildFromArray($this->tokens))]]></code>
+    </UnspecificEqualsAssertion>
   </file>
   <file src="tests/Misc/TranslatorTest.php">
     <PossiblyFalseOperand>
@@ -1207,11 +2019,49 @@
       <code><![CDATA[$str]]></code>
       <code><![CDATA[$str]]></code>
     </InvalidArgument>
+    <UnspecificEqualsAssertion>
+      <code><![CDATA[$this->assertEquals('', $str[-1])]]></code>
+      <code><![CDATA[$this->assertEquals('', $str[self::TEST_PHRASE_LEN])]]></code>
+      <code><![CDATA[$this->assertEquals('.', $str[self::TEST_PHRASE_LEN - 1])]]></code>
+      <code><![CDATA[$this->assertEquals(self::TEST_PHRASE, (string) $str)]]></code>
+    </UnspecificEqualsAssertion>
   </file>
   <file src="tests/Parser/KillStatementTest.php">
     <InvalidArgument>
-      <code><![CDATA[testBuildKill]]></code>
+      <code><![CDATA[#[DataProvider('buildKillProvider')]]]></code>
     </InvalidArgument>
+    <UnspecificEqualsAssertion>
+      <code><![CDATA[$this->assertEquals($sql, $builtSql)]]></code>
+    </UnspecificEqualsAssertion>
+  </file>
+  <file src="tests/Parser/ParserTest.php">
+    <UnspecificEqualsAssertion>
+      <code><![CDATA[$this->assertEquals(
+            'Unrecognized keyword.',
+            $parser->errors[0]->getMessage(),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'Unrecognized statement type.',
+            $parser->errors[0]->getMessage(),
+        )]]></code>
+    </UnspecificEqualsAssertion>
+  </file>
+  <file src="tests/Parser/TransactionStatementTest.php">
+    <UnspecificEqualsAssertion>
+      <code><![CDATA[$this->assertEquals(
+            'START TRANSACTION;SET  time_zone = "+00:00";',
+            $stmt->build(),
+        )]]></code>
+    </UnspecificEqualsAssertion>
+  </file>
+  <file src="tests/Parser/WithStatementTest.php">
+    <UnspecificEqualsAssertion>
+      <code><![CDATA[$this->assertEquals($expected, $parser->statements[0]->build())]]></code>
+      <code><![CDATA[$this->assertEquals($expected, $parser->statements[0]->build())]]></code>
+      <code><![CDATA[$this->assertEquals($expected, $parser->statements[0]->build())]]></code>
+      <code><![CDATA[$this->assertEquals($expected, $parser->statements[0]->build())]]></code>
+      <code><![CDATA[$this->assertEquals('A closing bracket was expected.', $parserErrors[0][0])]]></code>
+    </UnspecificEqualsAssertion>
   </file>
   <file src="tests/Tools/ContextGeneratorTest.php">
     <PossiblyFalseOperand>
@@ -1219,16 +2069,218 @@
       <code><![CDATA[getcwd()]]></code>
       <code><![CDATA[getcwd()]]></code>
     </PossiblyFalseOperand>
+    <UnspecificEqualsAssertion>
+      <code><![CDATA[$this->assertEquals('FutureDBMS 4.57.84.1.25', $name)]]></code>
+      <code><![CDATA[$this->assertEquals('Invalid00Format00', $name)]]></code>
+      <code><![CDATA[$this->assertEquals('MariaDB 10.0', $name)]]></code>
+      <code><![CDATA[$this->assertEquals('MariaDB 10.2', $name)]]></code>
+      <code><![CDATA[$this->assertEquals('MySQL 8.0', $name)]]></code>
+    </UnspecificEqualsAssertion>
   </file>
   <file src="tests/Utils/CLITest.php">
     <UndefinedAttributeClass>
       <code><![CDATA[AllowMockObjectsWithoutExpectations]]></code>
     </UndefinedAttributeClass>
+    <UnspecificEqualsAssertion>
+      <code><![CDATA[$this->assertEquals($result, $cli->runHighlight())]]></code>
+      <code><![CDATA[$this->assertEquals($result, $cli->runHighlight())]]></code>
+      <code><![CDATA[$this->assertEquals($result, $cli->runLint())]]></code>
+      <code><![CDATA[$this->assertEquals($result, $cli->runLint())]]></code>
+      <code><![CDATA[$this->assertEquals($result, $cli->runTokenize())]]></code>
+      <code><![CDATA[$this->assertEquals($result, $cli->runTokenize())]]></code>
+    </UnspecificEqualsAssertion>
+  </file>
+  <file src="tests/Utils/FormatterTest.php">
+    <UnspecificEqualsAssertion>
+      <code><![CDATA[$this->assertEquals(
+            $cli,
+            Formatter::format($query, new FormattingOptions(...$options)),
+            'CLI formatting failed.',
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            $html,
+            Formatter::format($query, new FormattingOptions(...$options)),
+            'HTML formatting failed.',
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            $text,
+            Formatter::format($query, new FormattingOptions(...$options)),
+            'Text formatting failed.',
+        )]]></code>
+    </UnspecificEqualsAssertion>
   </file>
   <file src="tests/Utils/QueryTest.php">
     <PossiblyNullArgument>
       <code><![CDATA[$parser->list]]></code>
     </PossiblyNullArgument>
+    <UnspecificEqualsAssertion>
+      <code><![CDATA[$this->assertEquals(
+            '0, 1 INTO OUTFILE "/dev/null"',
+            Query::getClause(
+                $parser->statements[0],
+                $parser->list,
+                'LIMIT',
+                0,
+            ),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            '1',
+            Query::getClause(
+                $parser->statements[0],
+                $parser->list,
+                'LIMIT',
+            ),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            '1',
+            Query::getClause(
+                $parser->statements[0],
+                $parser->list,
+                'LIMIT',
+            ),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'ALTER TABLE `sale_mast` OPTIMIZE PARTITION p3',
+            Query::replaceClause(
+                $parser->statements[0],
+                $parser->list,
+                'ORDER BY',
+                '',
+            ),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'FROM `city` WHERE city_id < 1 ORDER BY city_id ASC',
+            Query::getClause(
+                $parser->statements[0],
+                $parser->list,
+                'LIMIT',
+                'SELECT',
+            ),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'SELECT * FROM `t` LIMIT 0, 25 FOR UPDATE',
+            Query::replaceClause(
+                $parser->statements[0],
+                $parser->list,
+                'LIMIT 0, 25',
+            ),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'SELECT *, (SELECT 1) FROM film WHERE film_id > 0 LIMIT 0, 10',
+            Query::replaceClause(
+                $parser->statements[0],
+                $parser->list,
+                'WHERE film_id > 0',
+            ),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'SELECT *, (SELECT 1) FROM film WHERE film_id > 0 LIMIT 0, 10',
+            Query::replaceClauses(
+                $parser->statements[0],
+                $parser->list,
+                [
+                    [
+                        'WHERE',
+                        'WHERE film_id > 0',
+                    ],
+                ],
+            ),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'SELECT SQL_CALC_FOUND_ROWS *, (SELECT 1) FROM film LIMIT 0, 10',
+            Query::replaceClause(
+                $parser->statements[0],
+                $parser->list,
+                'SELECT SQL_CALC_FOUND_ROWS',
+                null,
+                true,
+            ),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'SELECT c.city_id, c.country_id ' .
+            'INTO OUTFILE "/dev/null" ' .
+            'FROM city AS c ' .
+            'ORDER BY city_id ASC ' .
+            'LIMIT 0, 10',
+            Query::replaceClauses(
+                $parser->statements[0],
+                $parser->list,
+                [
+                    [
+                        'FROM',
+                        'FROM city AS c',
+                    ],
+                    [
+                        'WHERE',
+                        '',
+                    ],
+                    [
+                        'LIMIT',
+                        'LIMIT 0, 10',
+                    ],
+                ],
+            ),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'WHERE city_id < 1 ORDER BY city_id ASC',
+            Query::getClause(
+                $parser->statements[0],
+                $parser->list,
+                'FROM',
+                'LIMIT',
+            ),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'id ASC',
+            Query::getClause(
+                $parser->statements[0],
+                $parser->list,
+                'ORDER BY',
+            ),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'id ASC',
+            Query::getClause(
+                $parser->statements[0],
+                $parser->list,
+                'ORDER BY',
+            ),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'number = "1DB" AND actionDate <= CURRENT_DATE()',
+            Query::getClause(
+                $parser->statements[0],
+                $parser->list,
+                'WHERE',
+            ),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'number = "1DB" AND actionDate <= CURRENT_DATE()',
+            Query::getClause(
+                $parser->statements[0],
+                $parser->list,
+                'WHERE',
+            ),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals(
+            'select supplier.city, supplier.id from supplier '
+            . 'union select customer.city, customer.id from customer'
+            . ' ORDER BY city',
+            Query::replaceClause(
+                $parser->statements[0],
+                $parser->list,
+                'ORDER BY city',
+            ),
+        )]]></code>
+      <code><![CDATA[$this->assertEquals('USE saki', $query)]]></code>
+      <code><![CDATA[self::assertEquals('SELECT * FROM `test.2024-11-01` ORDER BY  ', $fromClause)]]></code>
+      <code><![CDATA[self::assertEquals('SELECT * FROM `test.2024-11-01` ORDER BY `test.2024-11-01`.`id` ASC', $result)]]></code>
+      <code><![CDATA[self::assertEquals('SELECT * FROM `test.2024-11-01` ORDER BY', $fromClause)]]></code>
+      <code><![CDATA[self::assertEquals('SELECT * FROM `test.2024-11-01` ORDER BY', $fromClause)]]></code>
+      <code><![CDATA[self::assertEquals('SELECT * FROM `test.2024-11-01`', $fromClause)]]></code>
+      <code><![CDATA[self::assertEquals('SELECT * FROM `test.2024-11-01`', $fromClause)]]></code>
+      <code><![CDATA[self::assertEquals('SELECT * FROM `test.2024-11-01`', $fromClause)]]></code>
+    </UnspecificEqualsAssertion>
   </file>
   <file src="tools/TestGenerator.php">
     <RiskyTruthyFalsyComparison>

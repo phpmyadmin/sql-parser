@@ -105,7 +105,7 @@ jobs:
         env:
           PHPUNIT_VERSION: ${{ matrix.phpunit }}
         run: |
-          composer remove --dev vimeo/psalm psalm/plugin-phpunit --no-update --no-interaction --ansi
+          composer remove --dev vimeo/psalm --no-update --no-interaction --ansi
           composer require --dev phpunit/phpunit:^"$PHPUNIT_VERSION" --no-update --no-interaction --ansi
 
       - name: Install Composer dependencies
