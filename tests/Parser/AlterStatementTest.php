@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace PhpMyAdmin\SqlParser\Tests\Parser;
 
+use PhpMyAdmin\SqlParser\Exceptions\ParserException;
+use PhpMyAdmin\SqlParser\Parser;
 use PhpMyAdmin\SqlParser\Tests\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 
@@ -13,6 +15,23 @@ class AlterStatementTest extends TestCase
     public function testAlter(string $test): void
     {
         $this->runParserTest($test);
+    }
+
+    public function testUnsupportedAlterOperationAtEndOfInputInStrictMode(): void
+    {
+        $this->expectException(ParserException::class);
+        $this->expectExceptionMessage('Unrecognized alter operation.');
+
+        new Parser('ALTER TABLE accounts SET (fillfactor = 90)', true);
+    }
+
+    public function testUnsupportedAlterOperationAtEndOfInputInLenientMode(): void
+    {
+        $parser = new Parser('ALTER TABLE accounts SET (fillfactor = 90)');
+
+        self::assertCount(1, $parser->errors);
+        self::assertSame('Unrecognized alter operation.', $parser->errors[0]->getMessage());
+        self::assertNull($parser->errors[0]->token);
     }
 
     /** @return string[][] */
