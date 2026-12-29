@@ -7,6 +7,7 @@ namespace PhpMyAdmin\SqlParser\Tests\Parser;
 use PhpMyAdmin\SqlParser\Components\WithKeyword;
 use PhpMyAdmin\SqlParser\Lexer;
 use PhpMyAdmin\SqlParser\Parser;
+use PhpMyAdmin\SqlParser\Statements\WithStatement;
 use PhpMyAdmin\SqlParser\Tests\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 
@@ -68,6 +69,41 @@ WITH categories(identifier, name, parent_id) AS (SELECT c.identifier, c.name, c.
 SQL;
         // phpcs:enable
         $this->assertEquals($expected, $parser->statements[0]->build());
+    }
+
+    /** @return array<string, array{string, string, string}> */
+    public static function cteNameCases(): array
+    {
+        return [
+            'plain' => ['cte', 'cte', 'cte'],
+            'quoted' => ['`cte`', 'cte', 'cte'],
+            'non-reserved keyword' => ['data', 'data', '`data`'],
+            'quoted reserved keyword' => ['`select`', 'select', '`select`'],
+            'quoted with space' => ['`my cte`', 'my cte', '`my cte`'],
+            'quoted with backtick' => ['`a``b`', 'a`b', '`a``b`'],
+            'quoted number' => ['`1`', '1', '`1`'],
+        ];
+    }
+
+    #[DataProvider('cteNameCases')]
+    public function testCteName(string $sqlName, string $expectedName, string $expectedBuild): void
+    {
+        $parser = new Parser('WITH ' . $sqlName . ' AS (SELECT 1) SELECT * FROM ' . $sqlName);
+        self::assertCount(0, $this->getErrorsAsArray($parser));
+
+        $statement = $parser->statements[0];
+        self::assertInstanceOf(WithStatement::class, $statement);
+        self::assertArrayHasKey($expectedName, $statement->withers);
+        self::assertSame(
+            'WITH ' . $expectedBuild . ' AS (SELECT 1) SELECT * FROM ' . $sqlName,
+            $statement->build(),
+        );
+    }
+
+    public function testReservedCteName(): void
+    {
+        $parser = new Parser('WITH select AS (SELECT 1) SELECT 1');
+        self::assertSame('The name of the CTE was expected.', $parser->errors[0]->getMessage());
     }
 
     public function testWithRecursive(): void
