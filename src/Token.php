@@ -9,11 +9,14 @@ use JsonSerializable;
 use function array_merge;
 use function get_mangled_object_vars;
 use function hexdec;
+use function ltrim;
 use function mb_strlen;
 use function mb_substr;
 use function str_replace;
 use function stripcslashes;
+use function strlen;
 use function strtoupper;
+use function substr;
 
 /**
  * Defines a token along with a set of types and flags and utility functions.
@@ -143,6 +146,11 @@ class Token implements JsonSerializable
                 $ret = str_replace('--', '', $this->token); // e.g. ---42 === -42
                 if ($this->flags & self::FLAG_NUMBER_HEX) {
                     $ret = str_replace(['-', '+'], '', $this->token);
+                    $digits = ltrim(substr($ret, 2), '0');
+                    if (strlen($digits) > 16 || (strlen($digits) === 16 && $digits[0] > '7')) {
+                        return ($this->flags & self::FLAG_NUMBER_NEGATIVE ? '-' : '') . $ret;
+                    }
+
                     if ($this->flags & self::FLAG_NUMBER_NEGATIVE) {
                         $ret = -hexdec($ret);
                     } else {

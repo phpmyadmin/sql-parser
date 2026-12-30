@@ -8,6 +8,11 @@ use PhpMyAdmin\SqlParser\Tests\TestCase;
 use PhpMyAdmin\SqlParser\Token;
 use PhpMyAdmin\SqlParser\TokenType;
 
+use function restore_error_handler;
+use function set_error_handler;
+
+use const PHP_INT_MAX;
+
 class TokenTest extends TestCase
 {
     public function testExtractKeyword(): void
@@ -50,6 +55,44 @@ class TokenTest extends TestCase
 
         $tok = new Token('3.14', TokenType::Number, Token::FLAG_NUMBER_FLOAT);
         $this->assertEquals(3.14, $tok->value);
+    }
+
+    public function testExtractNumberLargeHexLiteral(): void
+    {
+        $errors = [];
+        set_error_handler(static function (int $errno, string $errstr) use (&$errors): bool {
+            $errors[] = $errstr;
+
+            return true;
+        });
+
+        try {
+            $tok = new Token('0x7fffffffffffffff', TokenType::Number, Token::FLAG_NUMBER_HEX);
+            $this->assertSame(PHP_INT_MAX, $tok->value);
+
+            $tok = new Token('0x8000000000000000', TokenType::Number, Token::FLAG_NUMBER_HEX);
+            $this->assertSame('0x8000000000000000', $tok->value);
+
+            $tok = new Token('0x48656C6C6F2C20776F726C6421', TokenType::Number, Token::FLAG_NUMBER_HEX);
+            $this->assertSame('0x48656C6C6F2C20776F726C6421', $tok->value);
+
+            $tok = new Token(
+                '-0x8000000000000000',
+                TokenType::Number,
+                Token::FLAG_NUMBER_NEGATIVE | Token::FLAG_NUMBER_HEX,
+            );
+            $this->assertSame('-0x8000000000000000', $tok->value);
+
+            $tok = new Token('0x0000FE', TokenType::Number, Token::FLAG_NUMBER_HEX);
+            $this->assertSame(0xFE, $tok->value);
+
+            $tok = new Token('0xFE', TokenType::Number, Token::FLAG_NUMBER_HEX);
+            $this->assertSame(0xFE, $tok->value);
+        } finally {
+            restore_error_handler();
+        }
+
+        $this->assertSame([], $errors);
     }
 
     public function testExtractString(): void
