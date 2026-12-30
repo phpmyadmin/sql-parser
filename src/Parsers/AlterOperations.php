@@ -460,7 +460,7 @@ final class AlterOperations implements Parseable
         }
 
         if ($ret->options->isEmpty()) {
-            $parser->error('Unrecognized alter operation.', $list->tokens[$list->idx]);
+            $parser->error('Unrecognized alter operation.', $list->tokens[$list->idx] ?? null);
         }
 
         --$list->idx;
