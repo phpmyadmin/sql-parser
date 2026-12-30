@@ -4,10 +4,13 @@ declare(strict_types=1);
 
 namespace PhpMyAdmin\SqlParser\Components;
 
+use PhpMyAdmin\SqlParser\Context;
 use PhpMyAdmin\SqlParser\Parser;
 use PhpMyAdmin\SqlParser\Parsers\ArrayObjs;
 use PhpMyAdmin\SqlParser\SerializableComponent;
 use RuntimeException;
+
+use function preg_match;
 
 /**
  * `WITH` keyword builder.
@@ -30,6 +33,9 @@ final class WithKeyword extends SerializableComponent
         }
 
         $str = $this->name;
+        if (preg_match('/^[a-zA-Z_][a-zA-Z0-9_$]*$/', $str) !== 1 || Context::isKeyword($str) !== null) {
+            $str = Context::escape($str);
+        }
 
         if ($this->columns) {
             $str .= ArrayObjs::buildAll($this->columns);
