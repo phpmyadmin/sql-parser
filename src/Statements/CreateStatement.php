@@ -749,6 +749,16 @@ class CreateStatement extends Statement
                 } elseif ($list->tokens[$nextidx]->value === 'WITH') {
                     ++$list->idx;
                     $this->with = new WithStatement($parser, $list);
+                    // Do not copy the final query token into the view body when there is no semicolon.
+                    $last = $list->tokens[$list->idx];
+                    if (
+                        $this->with->cteStatementParser !== null
+                        && $last->type !== Token::TYPE_DELIMITER
+                        && $last->type !== Token::TYPE_WHITESPACE
+                        && $last->type !== Token::TYPE_COMMENT
+                    ) {
+                        ++$list->idx;
+                    }
                 }
             }
 

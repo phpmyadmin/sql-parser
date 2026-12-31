@@ -151,7 +151,13 @@ final class WithStatement extends Statement
                 $list->idx++; // Ignore the current token
                 $nextKeyword = $list->getNext();
 
-                if (! ($token->value === '(' && ($nextKeyword && $nextKeyword->value === 'SELECT'))) {
+                $keyword = $nextKeyword->keyword ?? null;
+                $nestedWith = $keyword === 'WITH';
+                if (
+                    $token->type !== Token::TYPE_OPERATOR
+                    || $token->value !== '('
+                    || ($keyword !== 'SELECT' && ! $nestedWith)
+                ) {
                     $parser->error('Subquery of the CTE was expected.', $token);
                     $list->idx = $idxBeforeGetNext;
                     break;
@@ -161,7 +167,7 @@ final class WithStatement extends Statement
                 $list->idx = $idxBeforeGetNext;
 
                 ++$list->idx;
-                $subList = $this->getSubTokenList($list);
+                $subList = $this->getSubTokenList($list, $nestedWith);
                 if ($subList instanceof ParserException) {
                     $parser->errors[] = $subList;
                     break;
@@ -175,6 +181,21 @@ final class WithStatement extends Statement
                     }
 
                     break;
+                }
+
+                if ($nestedWith) {
+                    // Unlike a top-level WITH, a CTE subquery must end in a single SELECT.
+                    $with = $subParser->statements[0] ?? null;
+                    if (
+                        ! $with instanceof self
+                        || count($subParser->statements) !== 1
+                        || $with->cteStatementParser === null
+                        || count($with->cteStatementParser->statements) !== 1
+                        || ! $with->cteStatementParser->statements[0] instanceof SelectStatement
+                    ) {
+                        $parser->error('Subquery of the CTE was expected.', $nextKeyword);
+                        break;
+                    }
                 }
 
                 $this->withers[$wither]->statement = $subParser;
@@ -309,19 +330,37 @@ final class WithStatement extends Statement
      *
      * @return ParserException|TokensList
      */
-    private function getSubTokenList(TokensList $list)
+    private function getSubTokenList(TokensList $list, bool $nestedWith)
     {
         $idx = $list->idx;
         $token = $list->tokens[$list->idx];
         $openParenthesis = 0;
+        $previous = null;
 
         while ($list->idx < $list->count) {
-            if ($token->value === '(') {
+            if ($nestedWith && $token->type === Token::TYPE_DELIMITER) {
+                return new ParserException(Translator::gettext('A closing bracket was expected.'), $token);
+            }
+
+            if ($token->type === Token::TYPE_OPERATOR && $token->value === '(') {
                 ++$openParenthesis;
-            } elseif ($token->value === ')') {
+            } elseif ($token->type === Token::TYPE_OPERATOR && $token->value === ')') {
+                // A nested query cannot end at the start of a clause, e.g. SELECT or UNION.
+                if (
+                    $nestedWith && $previous !== null
+                    && ($previous->flags & Token::FLAG_KEYWORD_RESERVED) !== 0
+                    && isset(Parser::$KEYWORD_PARSERS[$previous->keyword])
+                ) {
+                    return new ParserException(Translator::gettext('An expression was expected.'), $token);
+                }
+
                 if (--$openParenthesis === -1) {
                     break;
                 }
+            }
+
+            if ($nestedWith && $token->type !== Token::TYPE_WHITESPACE && $token->type !== Token::TYPE_COMMENT) {
+                $previous = $token;
             }
 
             ++$list->idx;
@@ -344,6 +383,12 @@ final class WithStatement extends Statement
 
         $length = $list->idx - $idx;
 
-        return new TokensList(array_slice($list->tokens, $idx, $length), $length);
+        $subList = new TokensList(array_slice($list->tokens, $idx, $length), $length);
+        if ($nestedWith) {
+            // WITH expects the lexer's end marker after the last token of its query.
+            $subList->add(new Token('', Token::TYPE_DELIMITER));
+        }
+
+        return $subList;
     }
 }
