@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace PhpMyAdmin\SqlParser\Tests\Parser;
 
+use PhpMyAdmin\SqlParser\Context;
+use PhpMyAdmin\SqlParser\Parser;
+use PhpMyAdmin\SqlParser\Statements\CreateStatement;
 use PhpMyAdmin\SqlParser\Tests\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 
@@ -13,6 +16,43 @@ class CreateStatementTest extends TestCase
     public function testCreate(string $test): void
     {
         $this->runParserTest($test);
+    }
+
+    public function testXmlTypeInMariaDb(): void
+    {
+        $sql = 'CREATE TABLE t1(id INT, x xmltype);';
+        $sqlWithCharset = 'CREATE TABLE t1(id INT, x XMLTYPE CHARACTER SET utf8mb3);';
+
+        $contexts = [
+            'MariaDb120300',
+            'MariaDb130000',
+            'MariaDb130100',
+            'MariaDb130200',
+            'MariaDb130300',
+        ];
+
+        try {
+            foreach ($contexts as $context) {
+                Context::load($context);
+                foreach ([$sql, $sqlWithCharset] as $query) {
+                    $parser = new Parser($query);
+                    self::assertSame([], $parser->errors, $context);
+                    self::assertCount(1, $parser->statements);
+                    $statement = $parser->statements[0];
+                    self::assertInstanceOf(CreateStatement::class, $statement);
+                    self::assertIsArray($statement->fields);
+                    self::assertSame('XMLTYPE', $statement->fields[1]->type?->name);
+                }
+            }
+
+            foreach (['MariaDb120200', 'MySql50700'] as $context) {
+                Context::load($context);
+                $parser = new Parser($sql);
+                self::assertNotEmpty($parser->errors, $context);
+            }
+        } finally {
+            Context::load();
+        }
     }
 
     /** @return string[][] */
